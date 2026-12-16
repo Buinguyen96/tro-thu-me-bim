@@ -340,6 +340,62 @@ details.msg{padding:12px 14px}details.msg>summary{font-size:17px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.bnav,.top,.sbar,.iab,.toast{display:none!important}body.printing>*:not(#rptPrint){display:none!important}body.printing{background:#fff!important}body.printing #rptPrint{display:block!important;padding:0;font-size:11.5pt}}
 @page{margin:14mm}
+
+/* ===== căn chỉnh khung & chữ (v1.6) ===== */
+.top small{white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;line-height:1.25}
+h3{line-height:1.3}
+.qlog2 button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:1.2;padding:6px 4px;min-height:58px}
+.qlog2 button span{font-size:20px;line-height:1}
+.nap .napr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;max-width:300px;margin-left:auto;margin-right:auto}
+.nap .napr input{width:100%;min-width:0}
+.nap #nWakeNow{width:100%;max-width:300px}
+.ww{padding-left:30px}
+.ww::before{left:9px}
+.wwi::before{left:-28px;top:12px;width:17px;height:17px;box-sizing:border-box}
+.wwi.now::before{left:-22px}
+.volr{min-width:0}
+.volr input[type=range]{flex:1 1 auto;min-width:0;width:auto}
+.volr span{flex:none;white-space:nowrap}
+#sTim{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#sTim button{white-space:nowrap;padding:6px 1px;font-size:13.5px;min-width:0}
+.sos>li{margin:0 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.sos .sb li{margin:0 0 4px;border:0;border-radius:0;background:none;overflow:visible}
+.sos .sb ul{padding-left:18px}
+.sos li.ok .sb li{background:none}
+a[href^="tel:"]{white-space:nowrap}
+#adSub button,#toiSub button,#ptSub button{white-space:nowrap;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.symt{align-content:start;padding-top:12px}
+.stile{align-content:start;padding-top:14px}
+.sw{align-content:center}
+.dp button{align-content:center}
+.dp button span{white-space:nowrap}
+.dp button span.two{font-size:28px;letter-spacing:-2px;line-height:36px}
+#tQ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#tQ button{padding:4px 2px;min-width:0}
+#ptB{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#ptB button{padding:4px 2px;min-width:0;white-space:nowrap}
+.eqrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+.eqrow>button{width:100%;min-width:0;margin:0}
+.devBox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.devBox .note{grid-column:1/-1}
+.devBox .devC{font-size:19px;min-width:0;overflow-wrap:anywhere}
+.devBox .mini{margin-left:0}
+.card,.player,.nap{min-width:0;overflow-wrap:break-word}
+@media (max-width:389px){.top{gap:8px;padding-left:12px;padding-right:12px}.top h1{font-size:16.5px}.logo{width:32px;height:32px}.top .pill{font-size:11px;padding:3px 8px}}
+.sbar .eq{flex:none;display:flex;gap:2px;align-items:flex-end;height:16px}
+.sbar .eq i{display:block;width:3px;height:10px;border-radius:2px;background:var(--lav2);animation:eq 1.2s ease-in-out infinite}
+.sbar .eq i:nth-child(2){animation-delay:.3s}.sbar .eq i:nth-child(3){animation-delay:.6s}
+.sbar.paused .eq i{animation-play-state:paused;opacity:.5}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+@media (prefers-reduced-motion:reduce){.sbar .eq i{animation:none}}
+.sbar .sbt{flex:1;display:grid;min-width:0}
+.sbar .sbt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.sbar .sbt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar button{padding:4px 10px;flex:none}
+.sbar .mbpp{min-width:44px;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center}
+.rbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rbtns button{flex:1 1 0;min-width:0}
+.fr.now{background:var(--lav2);border-radius:12px;padding-left:8px;padding-right:8px}
+.fr .rst{flex:none;font-size:12px;font-weight:600;color:var(--lav);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -350,11 +406,11 @@ details.msg{padding:12px 14px}details.msg>summary{font-size:17px}
 </div>
 <header class="top">
 <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" style="fill:var(--sea2)"/><path d="M27.5 9.5a11 11 0 1 0 3 15.5 9 9 0 0 1-3-15.5z" style="fill:var(--sea)"/><circle cx="15" cy="19" r="1.4" style="fill:var(--bg)"/><circle cx="20.5" cy="19" r="1.4" style="fill:var(--bg)"/><path d="M15 23.5q2.8 2.3 5.6 0" style="stroke:var(--bg)" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-<div class="brandT"><h1>Trợ Thủ Mẹ Bỉm</h1><small>Luyện ngủ EASY &amp; Ăn dặm · 0–12 tháng</small></div>
+<div class="brandT"><h1>Trợ Thủ Mẹ Bỉm</h1><small>Luyện ngủ EASY &amp; Ăn dặm · <span style="white-space:nowrap">0–12 tháng</span></small></div>
 <span class="pill" id="planPill"></span>
 <button type="button" id="themeBtn" aria-label="Chế độ ban đêm">🌙</button>
 </header>
-<div class="sbar" id="sBar" hidden><span><b id="sBarName"></b><small id="sBarT"></small></span><button type="button" id="sBarOpen">Mở</button><button type="button" id="sBarStop">Tắt</button></div>
+<div class="sbar" id="sBar" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sbt"><b id="sBarName"></b><small id="sBarT"></small></span><button type="button" id="mbPP" class="mbpp" aria-label="Tạm dừng"></button><button type="button" id="sBarOpen">Mở</button><button type="button" id="sBarStop">Tắt</button></div>
 <nav class="bnav" id="nav" aria-label="Điều hướng chính">
 <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hôm nay</a>
 <a href="#easy" data-r="easy"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>EASY &amp; Ngủ</a>
@@ -375,7 +431,7 @@ details.msg{padding:12px 14px}details.msg>summary{font-size:17px}
 <button type="button" class="qs" id="qSleep"><span>😴</span><em id="qSleepT" style="font-style:normal">Ngủ</em><small id="qSleepS">Bắt đầu ngủ</small></button>
 <button type="button" class="qd" id="qDiaper"><span>🧷</span>Tã<small>Ướt · bẩn</small></button>
 </div>
-<div class="qlog2"><button type="button" id="qTemp">🌡 Sốt &amp; thuốc</button><button type="button" data-go="tra-cuu">🩺 Tra cứu</button><button type="button" id="qHand">📋 Bàn giao</button></div>
+<div class="qlog2"><button type="button" id="qTemp"><span>🌡</span>Sốt &amp; thuốc</button><button type="button" data-go="tra-cuu"><span>🩺</span>Tra cứu</button><button type="button" id="qHand"><span>📋</span>Bàn giao</button></div>
 <div class="lastf" id="lastF"></div>
 <div class="card" id="playCard"></div>
 <div class="row" style="justify-content:space-between;margin:22px 0 0;flex-wrap:nowrap"><h3 id="dayT">Hôm nay của bé</h3><div class="row" style="gap:6px;flex-wrap:nowrap"><button type="button" class="mini" id="dPrev" aria-label="Xem ngày trước">‹ Trước</button><button type="button" class="mini" id="dNext" aria-label="Xem ngày sau" disabled>Sau ›</button></div></div>
@@ -449,7 +505,7 @@ details.msg{padding:12px 14px}details.msg>summary{font-size:17px}
 <!-- ============ TAB 5: TÔI ============ -->
 <section class="tab" id="t-toi">
 <h2 id="meName">Sức khỏe &amp; Tôi</h2>
-<div class="seg" id="toiSub" style="margin-top:12px"><button type="button" data-v="tt"><span>📈</span>Tăng trưởng</button><button type="button" data-v="tc"><span>💉</span>Tiêm chủng</button><button type="button" data-v="bc"><span>🩺</span>Đi khám</button><button type="button" data-v="tk"><span>⚙️</span>Tài khoản</button></div>
+<div class="seg" id="toiSub" style="margin-top:12px"><button type="button" data-v="tt"><span>📈</span>Cân đo</button><button type="button" data-v="tc"><span>💉</span>Tiêm chủng</button><button type="button" data-v="bc"><span>🩺</span>Đi khám</button><button type="button" data-v="tk"><span>⚙️</span>Tài khoản</button></div>
 <div id="toiHealth"></div>
 <div id="toiAcc">
 <div class="card" id="babyEdit"></div>
@@ -575,7 +631,7 @@ const CFG={
   trialHours:72,
   /* link app Trợ Thủ Cân Bằng (để trống nếu không muốn giới thiệu) */
   canBangLink:'',
-  version:'1.5'
+  version:'1.6'
 };
 
 /* ===================== BẢN QUYỀN ===================== */
@@ -707,7 +763,7 @@ addLog({t:'feed',k:bottle.k,ml:ml,s:ts});closeSheet();toast('Đã lưu '+ml+' ml
 }}
 
 /* ---------- ngăn kéo: Tã ---------- */
-function diaperSheet(){openSheet(shHead('Thay tã')+'<p class="note" style="margin:4px 0 0">Chạm một lần là lưu, tính giờ lúc này.</p><div class="dp"><button type="button" data-d="wet"><span>💧</span>Ướt</button><button type="button" data-d="dirty"><span>💩</span>Bẩn</button><button type="button" data-d="both"><span>💧💩</span>Cả hai</button></div>',el=>{el.querySelector('.dp').onclick=e=>{const x=e.target.closest('[data-d]');if(!x)return;if(x.dataset.d!=='wet'){diaperColorStep(x.dataset.d);return}addLog({t:'diaper',d:x.dataset.d,s:Date.now()});closeSheet();toast('Đã ghi '+DK[x.dataset.d].toLowerCase()+'.');renderHome()}})}
+function diaperSheet(){openSheet(shHead('Thay tã')+'<p class="note" style="margin:4px 0 0">Chạm một lần là lưu, tính giờ lúc này.</p><div class="dp"><button type="button" data-d="wet"><span>💧</span>Ướt</button><button type="button" data-d="dirty"><span>💩</span>Bẩn</button><button type="button" data-d="both"><span class="two">💧💩</span>Cả hai</button></div>',el=>{el.querySelector('.dp').onclick=e=>{const x=e.target.closest('[data-d]');if(!x)return;if(x.dataset.d!=='wet'){diaperColorStep(x.dataset.d);return}addLog({t:'diaper',d:x.dataset.d,s:Date.now()});closeSheet();toast('Đã ghi '+DK[x.dataset.d].toLowerCase()+'.');renderHome()}})}
 
 /* ---------- ngăn kéo: sửa / ghi bù ---------- */
 function editSheet(id){const L0=id?LOGS.find(x=>x.id===id):null;if(id&&!L0)return;
@@ -792,7 +848,7 @@ const r=RUN.sleep,A=age();
 if(r){const sl=Date.now()-r.s;el.innerHTML='<div class="nap sleep"><div class="k">Bé đang ngủ</div><div class="t" data-el="sleep">'+clock(sl)+'</div><div class="s">Ngủ từ '+hm(r.s)+'</div><div class="r">'+(A.cw<22?'Giấc ngày 30–45 phút ở bé dưới 5 tháng là bình thường. Khi bé dậy, mẹ bấm “Bé đã dậy” nhé.':'Khi bé dậy, mẹ bấm “Bé đã dậy” để app tính giờ ngủ kế tiếp.')+'</div></div>';return}
 if(!full()){el.innerHTML=lockBox('Dự báo giờ ngủ tiếp theo','Bản đầy đủ tự tính “giờ vàng” cho bé đi ngủ theo tuổi và giờ bé vừa thức, để mẹ không lỡ lúc bé buồn ngủ.');return}
 const lw=lastWake(),now=Date.now(),W=wwOf(A.cw);
-if(!lw||now-lw>8*36e5){el.innerHTML='<div class="nap"><div class="k">Dự báo giấc ngủ tiếp theo</div><div class="s" style="margin:6px 0">Bé thức dậy lúc nào hả mẹ?</div><div class="row" style="justify-content:center"><button type="button" class="pri" id="nWakeNow">Bé vừa dậy</button><input type="time" id="nWakeAt" style="width:7.5em" aria-label="Giờ bé thức"><button type="button" id="nWakeSave">Lưu</button></div><div class="r">Lần sau mẹ chỉ cần bấm Ngủ khi bé ngủ và “Bé đã dậy” khi bé thức, app sẽ tự tính.</div></div>';
+if(!lw||now-lw>8*36e5){el.innerHTML='<div class="nap"><div class="k">Dự báo giấc ngủ tiếp theo</div><div class="s" style="margin:6px 0">Bé thức dậy lúc nào hả mẹ?</div><button type="button" class="pri" id="nWakeNow">Bé vừa dậy</button><div class="napr"><input type="time" id="nWakeAt" aria-label="Giờ bé thức"><button type="button" id="nWakeSave">Lưu giờ này</button></div><div class="r">Lần sau mẹ chỉ cần bấm Ngủ khi bé ngủ và “Bé đã dậy” khi bé thức, app sẽ tự tính.</div></div>';
 $('#nWakeNow').onclick=()=>{S.set('wake',Date.now());renderNap()};
 $('#nWakeSave').onclick=()=>{const v=$('#nWakeAt').value;if(!v){toast('Mẹ chọn giờ bé thức nhé.');return}const p=v.split(':'),d=new Date();d.setHours(+p[0],+p[1],0,0);let t=d.getTime();if(t>Date.now())t-=DAY;S.set('wake',t);renderNap()};return}
 const awake=now-lw,nx=lw+W.mid*MIN,lo=lw+W.lo*MIN,hi=lw+W.hi*MIN,hr=new Date().getHours(),night=hr>=20||hr<6;
@@ -977,6 +1033,16 @@ ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32
 const lim=x=>x>.85?.85+.15*Math.tanh((x-.85)/.15):x<-.85?-.85+.15*Math.tanh((x+.85)/.15):x;
 for(let i=0,o=44;i<n;i++,o+=2){let g=vol;if(fade){const t=i/n;g*=Math.pow(1-t,1.6)}dv.setInt16(o,Math.round(lim(arr[i]*g)*32000),true)}
 return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
+/* ---------- quản lý phát: mỗi lúc chỉ một nguồn, thanh điều khiển chung (giống Trợ Thủ Cân Bằng) ---------- */
+const MED={o:null};
+const PP_PAUSE='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',PP_PLAY='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
+function mmClaim(o){const p=MED.o;if(p&&p.id!==o.id){MED.o=null;try{p.stop()}catch(e){}}MED.o=o;mmUI()}
+function mmDone(id){if(MED.o&&MED.o.id===id){MED.o=null;mmUI()}}
+function mmUI(){const bar=$('#sBar');if(!bar)return;const o=MED.o;let vis=false,pl=false;
+if(o){pl=!!o.playing();vis=(pl||!!o.paused())&&!o.hideBar()}
+bar.hidden=!vis;document.body.classList.toggle('splay',vis);if(!vis)return;
+$('#sBarName').textContent=o.name();$('#sBarT').textContent=(pl?'Đang phát':'Đã tạm dừng')+(o.sub?' · '+o.sub():'');
+const b=$('#mbPP');b.innerHTML=pl?PP_PAUSE:PP_PLAY;b.setAttribute('aria-label',pl?'Tạm dừng':'Nghe tiếp');bar.classList.toggle('paused',!pl)}
 let sCur=S.get('sCur','trang'),sTim=S.get('sTim',30),sVol=+S.get('sVol',.6);
 let sA=null,sUrl='',sFadeUrl='',sOn=0,sPz=0,sEnd=0,sLeft=0,sFading=0,sT=0,sDeb=0;
 const sOk=id=>full()||!!sInfo(id)[3];
@@ -991,7 +1057,8 @@ function sBuild(){const b=srcArr();if(sUrl){const u=sUrl;setTimeout(()=>URL.revo
 const sApplyVol=()=>{if(sA&&!isIOS){try{sA.volume=Math.max(0,Math.min(1,sVol))}catch(e){}}};
 const fadeWav=()=>wav(srcArr(),isIOS?sVol:1,true);
 function sSrc(url,keepPos){const a=sEl(),pos=keepPos?(a.currentTime||0)%60:0;a._sw=1;a.src=url;try{a.currentTime=pos}catch(e){}sApplyVol();const p=a.play();if(p&&p.then)p.then(()=>{a._sw=0}).catch(()=>{a._sw=0;sOn=0;sUI();toast('Mẹ bấm nút Phát lần nữa nhé.')});else a._sw=0}
-function sPlay(id){if(id)sCur=id;if(!sOk(sCur)){sLockMsg();sCur='trang'}if(!tOk(sTim))sTim=30;S.set('sCur',sCur);S.set('sTim',sTim);
+const SNDO={id:'snd',name:()=>'🌙 '+sName(),playing:()=>!!(sOn&&!sPz),paused:()=>!!(sOn&&sPz),pause:()=>sPause(),resume:()=>sResume(),stop:()=>sStop(),hideBar:()=>location.hash==='#do-ngu'&&!$('#sheet').classList.contains('on')||!$('#darkScr').hidden,open:()=>{if($('#sheet').classList.contains('on'))closeSheet();location.hash='do-ngu'},sub:()=>sFading?'đang nhỏ dần':sEnd?'tắt sau '+Math.max(1,Math.ceil(((sPz?sLeft:sEnd-Date.now()))/MIN))+' phút':'cả đêm'};
+function sPlay(id){mmClaim(SNDO);if(id)sCur=id;if(!sOk(sCur)){sLockMsg();sCur='trang'}if(!tOk(sTim))sTim=30;S.set('sCur',sCur);S.set('sTim',sTim);
 sBuild();sOn=1;sPz=0;sFading=0;sEnd=sTim?Date.now()+sTim*MIN:0;const a=sEl();a.loop=!sTim;sSrc(sUrl,false);
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:sInfo(sCur)[1],artist:'Trợ Thủ Mẹ Bỉm',album:'Dỗ ngủ'});navigator.mediaSession.setActionHandler('play',()=>sResume());navigator.mediaSession.setActionHandler('pause',()=>sPause());try{navigator.mediaSession.setActionHandler('stop',()=>sStop())}catch(e){}}catch(e){}}
 clearInterval(sT);sT=setInterval(sCheck,1000);sUI()}
@@ -1000,14 +1067,14 @@ if(sEnd){const left=sEnd-Date.now();if(left<=0){sStop();return}if(left<=90000){s
 try{sA.currentTime=0}catch(e){}const p=sA.play();if(p&&p.catch)p.catch(()=>{})}
 function sCheck(){if(sOn&&!sPz&&sEnd&&Date.now()-sEnd>150000)sStop();sUI()}
 function sPause(){if(!sOn||sPz)return;sPz=1;sLeft=sEnd?Math.max(1000,sEnd-Date.now()):0;try{sA.pause()}catch(e){}sUI()}
-function sResume(){if(!sOn){sPlay();return}if(!sPz)return;sPz=0;if(sLeft)sEnd=Date.now()+sLeft;const p=sA.play();if(p&&p.catch)p.catch(()=>{});sUI()}
-function sStop(){sOn=0;sPz=0;sEnd=0;sFading=0;clearInterval(sT);if(sA){try{sA.pause();sA.removeAttribute('src');sA.load()}catch(e){}}sUI()}
+function sResume(){if(!sOn){sPlay();return}if(!sPz)return;mmClaim(SNDO);sPz=0;if(sLeft)sEnd=Date.now()+sLeft;const p=sA.play();if(p&&p.catch)p.catch(()=>{});sUI()}
+function sStop(){sOn=0;sPz=0;sEnd=0;sFading=0;clearInterval(sT);if(sA){try{sA.pause();sA.removeAttribute('src');sA.load()}catch(e){}}mmDone('snd');sUI()}
 function sSetTimer(m){if(!tOk(m)){sLockMsg();return}sTim=m;S.set('sTim',m);if(sOn){sEnd=m?Date.now()+m*MIN:0;if(sPz)sLeft=m?m*MIN:0;sEl().loop=!m;if(sFading){sFading=0;sSrc(sUrl,false)}}sUI()}
 function sUI(){const sta=!sOn?'':sPz?'Đã tạm dừng':sFading?'Đang nhỏ dần rồi tắt':sEnd?'Đang phát · tắt sau '+Math.max(1,Math.ceil((sEnd-Date.now())/MIN))+' phút':'Đang phát cả đêm';
 const go=$('#pGo');if(go){const pl=sOn&&!sPz;go.classList.toggle('on',pl);go.setAttribute('aria-label',pl?'Tạm dừng':'Phát');go.innerHTML=pl?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 $('#pName').textContent=sName();$('#pStat').textContent=sta||sInfo(sCur)[4]+'. Vẫn chạy khi tắt màn hình.';
 $$('#sGrid [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===sCur));$$('#sTim [data-m]').forEach(b=>{b.classList.toggle('on',+b.dataset.m===sTim);b.classList.toggle('lk',!tOk(+b.dataset.m))})}
-const bar=$('#sBar'),vis=sOn&&location.hash!=='#do-ngu'&&$('#darkScr').hidden;bar.hidden=!vis;document.body.classList.toggle('splay',!!vis);if(vis){$('#sBarName').textContent='🌙 '+sInfo(sCur)[1];$('#sBarT').textContent=sta}
+mmUI();
 const dp=$('#dkPlay');if(dp)dp.textContent=sOn&&!sPz?'Tạm dừng âm':'Phát âm';const ds=$('#dkSt');if(ds)ds.textContent=sOn?sInfo(sCur)[1]+' · '+sta.toLowerCase():'Âm thanh đang tắt'}
 function renderDoNgu(){$('#sGrid').innerHTML=SND.map(x=>'<button type="button" class="stile'+(sOk(x[0])?'':' lk')+'" data-s="'+x[0]+'"><span>'+x[2]+'</span>'+x[1]+(sOk(x[0])?'':' 🔒')+'</button>').join('');
 $('#sTim').innerHTML=TIMS.map(t=>'<button type="button" data-m="'+t[0]+'">'+t[1]+(tOk(t[0])?'':'🔒')+'</button>').join('');
@@ -1023,8 +1090,9 @@ $('#sGrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if
 $('#sTim').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)sSetTimer(+b.dataset.m)});
 $('#sVol').addEventListener('input',()=>{sVol=+$('#sVol').value;S.set('sVol',sVol);if(!isIOS)sApplyVol()});
 $('#sVol').addEventListener('change',()=>{sVol=+$('#sVol').value;S.set('sVol',sVol);if(!isIOS){sApplyVol();return}clearTimeout(sDeb);if(sOn)sDeb=setTimeout(()=>{sBuild();if(!sFading)sSrc(sUrl,true);else{sFadeUrl=fadeWav();sSrc(sFadeUrl,true)}},150)});
-$('#sBarOpen').addEventListener('click',()=>{location.hash='do-ngu'});
-$('#sBarStop').addEventListener('click',sStop);
+$('#mbPP').addEventListener('click',()=>{const o=MED.o;if(!o)return;if(o.playing())o.pause();else o.resume();setTimeout(mmUI,80)});
+$('#sBarOpen').addEventListener('click',()=>{const o=MED.o;if(o)o.open()});
+$('#sBarStop').addEventListener('click',()=>{const o=MED.o;MED.o=null;if(o){try{o.stop()}catch(e){}}mmUI()});
 /* màn hình tối */
 let dkT=0,dkH=0;
 function dkClock(){$('#dkClk').textContent=hm(Date.now())}
@@ -1093,7 +1161,7 @@ const hh=$('#homeHint');if(!standalone()&&!IAB){hh.hidden=false;hh.innerHTML='<h
 /* sao lưu */
 const bk=+S.get('bakAt',0);
 $('#bakCard').innerHTML='<h3>💾 Sao lưu dữ liệu</h3><p class="note" style="margin:4px 0 8px">Dữ liệu của bé chỉ nằm trên máy này. '+(bk?'Lần sao lưu gần nhất: '+dmy(bk)+'.':'Mẹ chưa sao lưu lần nào.')+' Nên sao lưu mỗi tuần, gửi file vào Zalo “Cloud của tôi” hoặc Google Drive cho chắc.</p>'+
-'<div class="row"><button type="button" class="pri" id="bkDl">'+(navigator.share?'📤 Gửi file sao lưu':'Tải file sao lưu')+'</button><button type="button" id="bkCp">Chép mã sao lưu</button></div>'+(navigator.share?'<p class="note" style="margin:6px 0 0">Bấm “Gửi file sao lưu” → chọn Zalo → “Cloud của tôi” (hoặc Google Drive, Files) là xong.</p>':'')+
+'<div class="eqrow"><button type="button" class="pri" id="bkDl">'+(navigator.share?'📤 Gửi file sao lưu':'Tải file sao lưu')+'</button><button type="button" id="bkCp">Chép mã sao lưu</button></div>'+(navigator.share?'<p class="note" style="margin:6px 0 0">Bấm “Gửi file sao lưu” → chọn Zalo → “Cloud của tôi” (hoặc Google Drive, Files) là xong.</p>':'')+
 '<details style="margin-top:8px"><summary>Khôi phục từ bản sao lưu</summary><p class="note">Chọn file sao lưu, hoặc dán mã sao lưu vào ô bên dưới. Khôi phục sẽ thay dữ liệu hiện có trên máy này. Đổi sang máy mới thì mã máy đổi, mẹ nhắn người bán để cấp lại mã kích hoạt.</p><input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain"><textarea id="bkTxt" placeholder="Dán mã sao lưu vào đây" style="margin-top:8px"></textarea><button type="button" id="bkGo" class="wide" style="margin-top:8px">Khôi phục từ mã đã dán</button></details>';
 $('#bkDl').onclick=async()=>{const txt=JSON.stringify(bakData()),nm='me-bim-sao-luu-'+dk();
 try{if(navigator.share&&window.File){const f=new File([txt],nm+'.txt',{type:'text/plain'});if(!navigator.canShare||navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Sao lưu Trợ Thủ Mẹ Bỉm'});S.set('bakAt',Date.now());toast('Đã gửi file sao lưu. Mẹ nhớ cất ở nơi an toàn nhé.');setTimeout(renderMe,500);return}}}catch(e){if(e&&e.name==='AbortError')return}
@@ -1179,7 +1247,7 @@ const FOODS=[
 ['catrang','Cá lóc, cá diêu hồng, cá basa','🐠','dam',6,2,['Hấp chín, lọc sạch xương, nghiền mịn trộn cháo.','Băm nhỏ nấu cháo, khoảng 15–20 g mỗi bữa.','Gỡ vụn, nấu cháo hạt hoặc ăn với cơm nát.'],'Cá nước ngọt dễ mua, thịt trắng mềm. Lọc xương thật kỹ, nhất là xương dăm. Thử từng chút như các loại cá khác.'],
 ['tom','Tôm','🦐','dam',7,2,['','Bóc vỏ, bỏ chỉ đen, hấp chín, băm nhuyễn; lần đầu thử 1 con nhỏ.','Băm nhỏ hoặc cắt miếng nhỏ.'],'Hải sản có vỏ thuộc nhóm dễ gây dị ứng. Thử lượng nhỏ vào buổi sáng, theo dõi kỹ 3 ngày.'],
 ['cua','Cua đồng','🦀','dam',8,2,['','Từ 8 tháng: giã, lọc lấy nước, nấu chín kỹ với cháo hoặc rau.','Nấu canh cua với rau đay, mồng tơi; lọc thật kỹ vỏ.'],'Lọc kỹ để không còn mảnh vỏ. Giàu canxi. Dễ gây dị ứng: theo dõi 3 ngày.'],
-['dauphu','Đậu phụ','⬜','dam',6,2,['Hấp hoặc luộc, nghiền mịn trộn cháo.','Nghiền thô hoặc cắt hạt lựu mềm.','Cắt khối hoặc que cho bé tự cầm.'],'Làm từ đậu nành, thuộc nhóm hay gây dị ứng. Chọn đậu phụ trắng, không chiên.'],
+['dauphu','Đậu phụ','🫘','dam',6,2,['Hấp hoặc luộc, nghiền mịn trộn cháo.','Nghiền thô hoặc cắt hạt lựu mềm.','Cắt khối hoặc que cho bé tự cầm.'],'Làm từ đậu nành, thuộc nhóm hay gây dị ứng. Chọn đậu phụ trắng, không chiên.'],
 ['lac','Lạc (đậu phộng)','🥜','dam',6,2,['Bơ lạc nguyên chất pha loãng với nước ấm hoặc trộn vào cháo; lần đầu khoảng 1/4 thìa cà phê.','Bơ lạc hoặc bột lạc rang xay mịn trộn cháo, bột.','Phết thật mỏng bơ lạc lên bánh mì que.'],'Cho bé thử sớm từ khoảng 6 tháng giúp giảm nguy cơ dị ứng lạc về sau. Bé bị chàm nặng hoặc đã dị ứng trứng: hỏi bác sĩ trước. Tuyệt đối không cho hạt lạc nguyên hay bơ lạc đặc thành cục (dễ hóc).'],
 ['vung','Vừng (mè)','🌱','dam',7,2,['','Rang chín, xay thật mịn, rắc một ít vào cháo.','Vừng xay mịn trộn cơm nát, rau.'],'Thuộc nhóm hay gây dị ứng, thử từng chút.'],
 ['hatcay','Hạt điều, óc chó, hạnh nhân','🌰','dam',7,2,['','Xay thật mịn thành bột hoặc bơ hạt, trộn cháo từng chút.','Bột hạt trộn cháo, bánh; bơ hạt phết mỏng.'],'Nhóm hạt cây dễ gây dị ứng. Không cho trẻ ăn hạt nguyên hoặc mảnh to cho đến khi lớn hẳn (rất dễ hóc).'],
@@ -1335,7 +1403,7 @@ $('#adBody').innerHTML=h;
 $('#mM').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;mMeth=b.dataset.v;S.set('mMeth',mMeth);pWeek=-1;adMenu()};
 $('#mS').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;mStg=+b.dataset.v;pWeek=-1;adMenu()};if(full())renderPlan()}
 /* ---------- an toàn (luôn miễn phí) ---------- */
-const AD_SAFE='<div class="card"><h3>Quy tắc an toàn khi ăn dặm</h3><table class="rtab"><tr><td>🚫🍯</td><td><b>Không mật ong trước 1 tuổi</b>, kể cả nấu chín, vì nguy cơ ngộ độc botulinum gây liệt.</td></tr><tr><td>🚫🧂</td><td><b>Không nêm muối, nước mắm, hạt nêm, đường</b> trước 1 tuổi. Đường nên tránh đến 2 tuổi.</td></tr><tr><td>🍼</td><td><b>Sữa mẹ hoặc sữa công thức vẫn là chính</b> trong năm đầu. Sữa bò tươi chỉ dùng làm đồ uống từ 12 tháng.</td></tr><tr><td>3️⃣</td><td><b>Mỗi món mới thử 3 ngày</b>, mỗi lần chỉ một món mới.</td></tr><tr><td>🥚🥜</td><td><b>Trứng, lạc, cá, tôm: cho thử sớm từ khoảng 6 tháng</b>, từng chút một. Bé bị chàm nặng thì hỏi bác sĩ trước.</td></tr><tr><td>🪑</td><td><b>Luôn ngồi thẳng khi ăn, có người lớn bên cạnh.</b> Không cho ăn khi bé nằm, đang chạy chơi, đang ngồi xe, đang khóc.</td></tr><tr><td>✂️</td><td><b>Cắt nhỏ, nghiền dẹt đồ tròn và cứng</b>: nho, cà chua bi cắt tư dọc; không cho hạt, lạc nguyên hạt, thạch viên.</td></tr><tr><td>🧼</td><td><b>Vệ sinh</b>: rửa tay, dụng cụ sạch; đồ ăn nấu xong cất tủ lạnh, dùng trong 24 giờ, không hâm lại nhiều lần.</td></tr><tr><td>💧</td><td><b>Nước lọc</b>: từ 6 tháng cho bé tập uống vài ngụm trong bữa ăn bằng cốc tập uống.</td></tr></table></div>'+
+const AD_SAFE='<div class="card"><h3>Quy tắc an toàn khi ăn dặm</h3><table class="rtab"><tr><td>🍯</td><td><b>Không mật ong trước 1 tuổi</b>, kể cả nấu chín, vì nguy cơ ngộ độc botulinum gây liệt.</td></tr><tr><td>🧂</td><td><b>Không nêm muối, nước mắm, hạt nêm, đường</b> trước 1 tuổi. Đường nên tránh đến 2 tuổi.</td></tr><tr><td>🍼</td><td><b>Sữa mẹ hoặc sữa công thức vẫn là chính</b> trong năm đầu. Sữa bò tươi chỉ dùng làm đồ uống từ 12 tháng.</td></tr><tr><td>3️⃣</td><td><b>Mỗi món mới thử 3 ngày</b>, mỗi lần chỉ một món mới.</td></tr><tr><td>🥚</td><td><b>Trứng, lạc, cá, tôm: cho thử sớm từ khoảng 6 tháng</b>, từng chút một. Bé bị chàm nặng thì hỏi bác sĩ trước.</td></tr><tr><td>🪑</td><td><b>Luôn ngồi thẳng khi ăn, có người lớn bên cạnh.</b> Không cho ăn khi bé nằm, đang chạy chơi, đang ngồi xe, đang khóc.</td></tr><tr><td>✂️</td><td><b>Cắt nhỏ, nghiền dẹt đồ tròn và cứng</b>: nho, cà chua bi cắt tư dọc; không cho hạt, lạc nguyên hạt, thạch viên.</td></tr><tr><td>🧼</td><td><b>Vệ sinh</b>: rửa tay, dụng cụ sạch; đồ ăn nấu xong cất tủ lạnh, dùng trong 24 giờ, không hâm lại nhiều lần.</td></tr><tr><td>💧</td><td><b>Nước lọc</b>: từ 6 tháng cho bé tập uống vài ngụm trong bữa ăn bằng cốc tập uống.</td></tr></table></div>'+
 '<div class="card"><h3>Ọe hay hóc? Phân biệt nhanh</h3><table class="rtab"><tr><td>😖</td><td><b>Ọe (bình thường)</b>: bé ho, đỏ mặt, phát ra tiếng, đẩy lưỡi ra, chảy nước mắt. Mẹ bình tĩnh, để bé tự xử lý, không thò tay vào miệng bé.</td></tr><tr><td>🆘</td><td><b>Hóc thật (nguy hiểm)</b>: bé không khóc, không ho ra tiếng, há miệng mà không thở được, mặt tái hoặc tím. Phải sơ cứu ngay.</td></tr></table></div>'+
 '<div class="warn"><h3>Sơ cứu hóc dị vật ở bé dưới 1 tuổi</h3><p style="margin:4px 0 6px;font-size:14.5px">Hét gọi người khác gọi <b>115</b> trong khi mẹ làm ngay các bước:</p><ol class="steps2"><li><b>Vỗ lưng 5 lần.</b> Đặt bé nằm sấp dọc trên cẳng tay mẹ, đầu thấp hơn ngực, bàn tay mẹ đỡ hàm bé (không bóp cổ), tựa tay lên đùi. Dùng gót bàn tay vỗ mạnh, dứt khoát 5 lần vào giữa hai xương bả vai.</li><li><b>Ấn ngực 5 lần.</b> Lật bé nằm ngửa trên cẳng tay kia, đầu vẫn thấp. Đặt 2 ngón tay giữa ngực, ngay dưới đường nối hai núm vú, ấn sâu khoảng 4 cm, 5 lần.</li><li><b>Lặp lại</b> 5 vỗ lưng và 5 ấn ngực cho đến khi dị vật bật ra hoặc bé khóc, ho được.</li><li><b>Chỉ lấy dị vật khi nhìn thấy rõ</b> trong miệng. Không dùng ngón tay móc mù trong họng bé.</li><li><b>Bé lả đi, ngừng thở:</b> gọi 115 ngay, bắt đầu hồi sức tim phổi nếu mẹ đã được học, làm theo hướng dẫn của tổng đài.</li></ol><p style="margin:8px 0 0;font-size:14.5px"><b>Không</b> dốc ngược chân bé để lắc, <b>không</b> ấn bụng (kiểu Heimlich) với bé dưới 1 tuổi. Sau khi hóc, dù bé đã ổn, nên đưa bé đi khám.</p><a class="call" href="tel:115">📞 Gọi cấp cứu 115</a><p class="note" style="margin:10px 0 0">Mẹ nên tham gia một lớp sơ cứu cho cha mẹ để thực hành trên mô hình, sẽ bình tĩnh hơn rất nhiều khi có chuyện.</p></div>'+
 REACT_WARN.replace('Bé có phản ứng sau khi ăn','Dấu hiệu dị ứng thức ăn');
@@ -1653,7 +1721,7 @@ $('#symGrid').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b
 function symSheet(id){const s=SYM.find(x=>x.id===id);if(!s)return;let step=s.red.length?'red':'amber';
 const actBtn=()=>s.act?'<button type="button" class="wide" id="symAct" style="margin-top:10px">'+s.act[1]+'</button>':'';
 const draw=()=>{let h=shHead(s.ic+' '+s.n);
-if(step==='red'){h+='<p class="stepl">Bước 1 · Dấu hiệu nguy hiểm</p><p style="margin:2px 0 6px"><b>Bé có dấu hiệu nào dưới đây không?</b></p><ul class="redl">'+s.red.map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="row" style="margin-top:12px"><button type="button" class="urg" id="sY" style="flex:1">Có, ít nhất 1 dấu hiệu</button><button type="button" id="sN" style="flex:1">Không có</button></div>'}
+if(step==='red'){h+='<p class="stepl">Bước 1 · Dấu hiệu nguy hiểm</p><p style="margin:2px 0 6px"><b>Bé có dấu hiệu nào dưới đây không?</b></p><ul class="redl">'+s.red.map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="eqrow" style="margin-top:12px"><button type="button" class="urg" id="sY">Có, ít nhất 1 dấu hiệu</button><button type="button" id="sN">Không có</button></div>'}
 else if(step==='amber'){h+='<p class="stepl">Bước '+(s.red.length?2:1)+' · Dấu hiệu cần khám sớm</p><p style="margin:2px 0 6px"><b>Còn những dấu hiệu này thì sao?</b></p><ul class="ambl">'+s.amber.map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="row" style="margin-top:12px"><button type="button" class="pri" id="sY" style="flex:1">Có</button><button type="button" id="sN" style="flex:1">Không có</button></div>'}
 else if(step==='rRed')h+='<div class="warn"><h3>🚑 Mẹ đưa bé đi khám ngay</h3><p style="margin:6px 0 0">Đến cơ sở y tế gần nhất hoặc gọi cấp cứu. Đừng chờ xem thêm.</p><a class="call" href="tel:115">📞 Gọi cấp cứu 115</a></div>'+actBtn();
 else if(step==='rAmb')h+='<div class="sunbox"><h3>🏥 Nên cho bé đi khám trong hôm nay</h3><p style="margin:6px 0 0">Bé chưa có dấu hiệu nguy hiểm, nhưng cần bác sĩ khám. Trong lúc chờ, mẹ chăm bé như dưới đây và theo dõi; nếu xuất hiện dấu hiệu nguy hiểm thì đi khám ngay.</p></div>'+careBlock(s)+actBtn();
@@ -1747,7 +1815,7 @@ $('#ptBody').innerHTML=h;const pb=$('#ptB');if(pb)pb.onclick=e=>{const x=e.targe
 let ptSub=S.get('ptSub','cg');
 $('#ptSub').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ptSub=b.dataset.v;S.set('ptSub',ptSub);renderPT()});
 function renderPT(){if(!prof)return;$$('#ptSub [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===ptSub));if(ptSub==='cg')renderPlayFull();if(ptSub==='mc')renderMS();if(ptSub==='th')renderCards()}
-function renderPlayEasy(){const el=$('#playEasy');if(!el||!prof)return;const T=todayPlay(bandOf());el.innerHTML='<h3>A · Hôm nay chơi gì với bé?</h3>'+playItem(T[0])+'<button type="button" class="mini" data-go="phat-trien" style="margin-top:8px">Xem trò chơi, mốc phát triển, thẻ đen trắng</button>'}
+function renderPlayEasy(){const el=$('#playEasy');if(!el||!prof)return;const T=todayPlay(bandOf());el.innerHTML='<h3>A · Hôm nay chơi gì với bé?</h3>'+playItem(T[0])+'<button type="button" class="mini" data-go="phat-trien" style="margin-top:8px">Xem thêm trò chơi &amp; mốc phát triển</button>'}
 
 /* ===================== THỰC ĐƠN XOAY VÒNG 30 NGÀY + ĐI CHỢ ===================== */
 /* [id, tên món, kiểu (tt truyền thống, jp kiểu Nhật, blw, sn bữa phụ), nguyên liệu, giai đoạn tối thiểu 0/1/2] */
@@ -1811,7 +1879,7 @@ const bads=Object.keys(FD).filter(id=>{const s=fStat(id);return s&&s.st==='react
 h+='<div class="seg" id="pW" style="margin-top:10px">'+[0,1,2,3,4].map(w=>'<button type="button" data-w="'+w+'" class="'+(w===pWeek?'on':'')+'">Tuần '+(w+1)+'</button>').join('')+'</div><div class="plist">';
 for(let i=pWeek*7;i<Math.min(30,pWeek*7+7);i++){const d=P.days[i];if(!d)continue;const dt=pDate(P,i);
 h+='<div class="pday'+(i===ti?' now':'')+(i<ti?' past':'')+'"><b>'+(i===ti?'Hôm nay · ':'')+WD[dt.getDay()]+' '+dmy(dt.getTime()).slice(0,5)+'</b>'+d.m.map((id,k)=>mealBtn(id,i,'m'+k,lbl[k])).join('')+(d.s?mealBtn(d.s,i,'s','Phụ'):'')+'</div>'}
-h+='</div><div class="row" style="margin-top:10px"><button type="button" class="pri" id="pShop" style="flex:1">🛒 Đi chợ tuần '+(pWeek+1)+'</button><button type="button" id="pNew" style="flex:1">🔄 Xếp thực đơn khác</button></div><p class="note" style="margin:8px 0 0">Chạm vào một món để xem nguyên liệu, cách làm hợp tuổi bé, hoặc đổi món khác.</p></div>';
+h+='</div><div class="eqrow" style="margin-top:10px"><button type="button" class="pri" id="pShop">🛒 Đi chợ</button><button type="button" id="pNew">🔄 Đổi thực đơn</button></div><p class="note" style="margin:8px 0 0">Chạm vào một món để xem nguyên liệu, cách làm hợp tuổi bé, hoặc đổi món khác.</p></div>';
 el.innerHTML=h;
 $('#pW').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;pWeek=+b.dataset.w;renderPlan()};
 $('#mSafe').onchange=()=>{S.set('mSafe',$('#mSafe').checked);pWeek=-1;renderPlan()};
@@ -2035,28 +2103,47 @@ Bạn đã làm đủ rồi. Thậm chí còn hơn cả đủ.
 
 Ngủ ngon nhé, bạn.`}];
 const rOk=r=>full()||!!r.free;
-let rA=null,rCur=null;
-function rStop(){if(rA){try{rA.pause()}catch(e){}}rCur=null}
+let rA=null,rCur=null,rSh=null,rFail={};
+const PLAYSVG='<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',PAUSESVG='<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const rById=id=>RADIO.find(x=>x.id===id);
+const rTime=()=>{if(!rA)return '';const d=rA.duration&&isFinite(rA.duration)?rA.duration:0;return clock((rA.currentTime||0)*1000)+(d?' / '+clock(d*1000):'')};
+const RO={id:'radio',name:()=>'🎧 '+((rById(rCur)||{}).n||'Thủ thỉ cho mẹ'),playing:()=>!!(rA&&rCur&&!rA.paused),paused:()=>!!(rA&&rCur&&rA.paused),
+pause:()=>{try{rA.pause()}catch(e){}},resume:()=>{const r=rById(rCur);if(r)rPlay(r)},stop:()=>rStop(),sub:rTime,
+hideBar:()=>!!(rSh&&rSh===rCur&&$('#sheet').classList.contains('on')),open:()=>{const r=rById(rCur);if(location.hash!=='#do-ngu')location.hash='do-ngu';if(r)setTimeout(()=>radioSheet(r),60)}};
+function rEl(){if(rA)return rA;rA=new Audio();rA.preload='auto';rA.setAttribute('playsinline','');
+const upd=()=>{mmUI();renderRadio();rDraw()};
+rA.addEventListener('play',upd);rA.addEventListener('pause',upd);
+rA.addEventListener('ended',()=>{rCur=null;mmDone('radio');upd()});
+rA.addEventListener('error',()=>{if(!rCur||!rA.getAttribute('src'))return;rFail[rCur]=1;const id=rCur;rCur=null;mmDone('radio');renderRadio();if(rSh===id)rDraw()});
+rA.addEventListener('timeupdate',()=>{if(MED.o===RO&&!$('#sBar').hidden){const t=$('#sBarT');if(t)t.textContent=(rA.paused?'Đã tạm dừng':'Đang phát')+' · '+rTime()}
+const t=$('#rpT'),sk=$('#rpSeek');if(!t||rSh!==rCur)return;const d=rA.duration&&isFinite(rA.duration)?rA.duration:0;t.textContent=rTime();if(sk&&document.activeElement!==sk){sk.max=Math.max(1,Math.floor(d));sk.value=Math.floor(rA.currentTime)}});
+return rA}
+/* phát bài r: dừng mọi nguồn khác (tiếng ồn, bài thủ thỉ khác), ưu tiên bài vừa chọn */
+function rPlay(r){const a=rEl();mmClaim(RO);if(rCur!==r.id){a.src=r.f;rCur=r.id;try{a.load()}catch(e){}}
+const p=a.play();if(p&&p.catch)p.catch(()=>{if(rCur===r.id&&a.paused&&!a.currentTime){rFail[r.id]=1;rCur=null;mmDone('radio');renderRadio();rDraw()}});
+if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:r.n,artist:'Thủ thỉ cho mẹ · Trợ Thủ Mẹ Bỉm'});navigator.mediaSession.setActionHandler('play',()=>RO.resume());navigator.mediaSession.setActionHandler('pause',()=>RO.pause());try{navigator.mediaSession.setActionHandler('stop',()=>rStop())}catch(e){}}catch(e){}}
+mmUI();renderRadio();rDraw()}
+function rStop(){if(rA){try{rA.pause();rA.removeAttribute('src');rA.load()}catch(e){}}rCur=null;mmDone('radio');renderRadio();rDraw()}
 function renderRadio(){const el=$('#radioCard');if(!el)return;
-el.innerHTML='<h3>🎧 Thủ thỉ cho mẹ</h3><p class="note" style="margin:4px 0 0">Những bài nói ngắn, giọng ấm, để mẹ đeo một bên tai nghe lúc cho con bú đêm hoặc khi thấy mệt. Mỗi bài khoảng 2–4 phút.</p><ul class="fl">'+RADIO.map(r=>'<li><button type="button" class="fr'+(rOk(r)?'':' lk')+'" data-r="'+r.id+'"><span class="fe">'+(rCur===r.id?'🔊':'🌙')+'</span><span class="fn"><b>'+r.n+(rOk(r)?'':' 🔒')+'</b><small>'+r.d+'</small></span></button></li>').join('')+'</ul>';
-el.querySelector('.fl').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=RADIO.find(x=>x.id===+b.dataset.r);if(!rOk(r)){toast('Bài này có trong bản đầy đủ. Bản miễn phí có 3 bài thủ thỉ.');return}radioSheet(r)}}
-function radioSheet(r){if(sOn&&!sPz){sPause();toast('Đã tạm dừng tiếng ồn trắng để mẹ nghe bài thủ thỉ.')}
-if(!rA){rA=new Audio();rA.preload='auto';rA.setAttribute('playsinline','')}
-const a=rA;let showT=false,fail=false;
-const draw=()=>{const dur=a.duration&&isFinite(a.duration)?a.duration:0,pl=!a.paused&&rCur===r.id;
-let h=shHead('🌙 '+r.n)+'<p class="note" style="margin:2px 0 10px">'+r.d+'</p>';
-if(!fail)h+='<div class="rplay"><button type="button" class="pbtn'+(pl?' on':'')+'" id="rpGo" aria-label="'+(pl?'Tạm dừng':'Phát')+'">'+(pl?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>')+'</button><div style="flex:1"><input type="range" id="rpSeek" min="0" max="'+Math.max(1,Math.floor(dur))+'" value="'+Math.floor(a.currentTime||0)+'" aria-label="Tua"><div class="note" id="rpT">'+clock((a.currentTime||0)*1000)+(dur?' / '+clock(dur*1000):'')+'</div></div></div>';
-else h+='<div class="sunbox"><p style="margin:0;font-size:14.5px">Bài này chưa có file âm thanh. Mẹ đọc lời bên dưới nhé, đọc chậm và thở theo.</p></div>';
-h+='<button type="button" class="mini ghost" id="rpTx" style="margin-top:10px">'+(showT||fail?'Ẩn lời':'📖 Đọc lời')+'</button>'+(showT||fail?'<div class="rtext">'+esc(r.t).replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>').replace(/^/,'<p>')+'</p></div>':'');
-h+='<p class="note" style="margin:10px 0 0">Nghe xong, nếu mẹ vẫn thấy buồn hoặc bất an kéo dài, xem phần “Góc của mẹ” trong tab Dỗ ngủ.</p>';
-$('#shBody').innerHTML=h;
-const g=$('#rpGo');if(g)g.onclick=()=>{if(rCur!==r.id){a.src=r.f;rCur=r.id;a.load()}if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{fail=true;showT=true;draw()})}else a.pause();if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:r.n,artist:'Thủ thỉ cho mẹ · Trợ Thủ Mẹ Bỉm'})}catch(e){}}setTimeout(draw,60);renderRadio()};
-const sk=$('#rpSeek');if(sk)sk.oninput=()=>{try{a.currentTime=+sk.value}catch(e){}};
-$('#rpTx').onclick=()=>{showT=!showT;draw()}};
-a.onerror=()=>{if(rCur===r.id){fail=true;showT=true;draw()}};
-a.ontimeupdate=()=>{const t=$('#rpT'),sk=$('#rpSeek');if(!t||rCur!==r.id)return;const dur=a.duration&&isFinite(a.duration)?a.duration:0;t.textContent=clock(a.currentTime*1000)+(dur?' / '+clock(dur*1000):'');if(sk&&document.activeElement!==sk){sk.max=Math.max(1,Math.floor(dur));sk.value=Math.floor(a.currentTime)}};
-a.onended=()=>{rCur=null;draw();renderRadio()};
-openSheet('',null,null);draw()}
+el.innerHTML='<h3>🎧 Thủ thỉ cho mẹ</h3><p class="note" style="margin:4px 0 0">Những bài nói ngắn, giọng ấm, để mẹ đeo một bên tai nghe lúc cho con bú đêm hoặc khi thấy mệt. Mỗi bài khoảng 2–3 phút.</p><ul class="fl">'+RADIO.map(r=>{const cur=rCur===r.id,pl=cur&&rA&&!rA.paused;return '<li><button type="button" class="fr'+(rOk(r)?'':' lk')+(cur?' now':'')+'" data-r="'+r.id+'"><span class="fe">'+(pl?'🔊':cur?'⏸':'🌙')+'</span><span class="fn"><b>'+r.n+(rOk(r)?'':' 🔒')+'</b><small>'+r.d+'</small></span>'+'</button></li>'}).join('')+'</ul>';
+el.querySelector('.fl').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=rById(+b.dataset.r);if(!rOk(r)){toast('Bài này có trong bản đầy đủ. Bản miễn phí có 3 bài thủ thỉ.');return}
+if(rCur!==r.id&&!rFail[r.id])rPlay(r);radioSheet(r)}}
+let rShowT=false;
+function rDraw(){if(!rSh||!$('#sheet').classList.contains('on')||!$('#rpBox'))return;const r=rById(rSh),a=rA,cur=rCur===r.id,pl=cur&&a&&!a.paused,fail=!!rFail[r.id],showT=rShowT||fail;
+const dur=cur&&a&&a.duration&&isFinite(a.duration)?a.duration:0,pos=cur&&a?a.currentTime||0:0;let h='';
+if(!fail)h+='<div class="rplay"><button type="button" class="pbtn'+(pl?' on':'')+'" id="rpGo" aria-label="'+(pl?'Tạm dừng':'Phát')+'">'+(pl?PAUSESVG:PLAYSVG)+'</button><div style="flex:1;min-width:0"><input type="range" id="rpSeek" min="0" max="'+Math.max(1,Math.floor(dur))+'" value="'+Math.floor(pos)+'" aria-label="Tua"'+(cur?'':' disabled')+'><div class="note" id="rpT">'+(cur?rTime():'Chạm nút để nghe')+'</div></div></div>'+
+'<div class="eqrow" style="margin-top:12px">'+(cur?'<button type="button" id="rpStop">■ Dừng hẳn</button>':'')+'<button type="button" class="ghost" id="rpTx"'+(cur?'':' style="grid-column:1/-1"')+'>'+(showT?'Ẩn lời':'📖 Đọc lời')+'</button></div>';
+else h+='<div class="sunbox"><p style="margin:0;font-size:14.5px">Chưa tải được âm thanh của bài này (có thể do mạng yếu). Mẹ đọc lời bên dưới nhé, đọc chậm và thở theo.</p></div><div class="eqrow" style="margin-top:12px"><button type="button" id="rpRetry" style="grid-column:1/-1">↻ Thử phát lại</button></div>';
+if(showT)h+='<div class="rtext">'+esc(r.t).replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>').replace(/^/,'<p>')+'</p></div>';
+$('#rpBox').innerHTML=h;
+const g=$('#rpGo');if(g)g.onclick=()=>{if(pl)a.pause();else rPlay(r)};
+const st=$('#rpStop');if(st)st.onclick=()=>rStop();
+const rt=$('#rpRetry');if(rt)rt.onclick=()=>{delete rFail[r.id];rPlay(r)};
+const sk=$('#rpSeek');if(sk)sk.oninput=()=>{if(rCur===r.id){try{a.currentTime=+sk.value}catch(e){}}};
+const tx=$('#rpTx');if(tx)tx.onclick=()=>{rShowT=!showT;rDraw()}}
+function radioSheet(r){rSh=r.id;rShowT=false;
+openSheet(shHead('🌙 '+r.n)+'<p class="note" style="margin:2px 0 10px">'+r.d+'</p><div id="rpBox"></div><p class="note" style="margin:10px 0 0">Đóng bảng này bài vẫn phát tiếp, mẹ điều khiển ở thanh phía dưới. Nghe xong, nếu mẹ vẫn thấy buồn hoặc bất an kéo dài, xem phần “Góc của mẹ” trong tab Dỗ ngủ.</p>',null,()=>{rSh=null;mmUI()});
+rDraw();mmUI()}
 /* góc của mẹ: luôn miễn phí */
 function renderMomCorner(){const el=$('#momCard');if(!el)return;
 el.innerHTML='<h3>💜 Góc của mẹ</h3><p style="margin:6px 0 0">Sau sinh, rất nhiều mẹ thấy buồn, dễ khóc, lo âu trong 1–2 tuần đầu (gọi là “baby blues”). Cảm giác này thường tự nhẹ dần khi mẹ được nghỉ ngơi và có người chia sẻ.</p>'+

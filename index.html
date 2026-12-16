@@ -1004,6 +1004,7 @@ const pinkF=()=>{let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;return()=>{const w=rnd()
 const brownF=()=>{let l=0;return()=>{l=(l+.02*rnd())/1.02;return l*3.5}};
 function normRms(o,target){let s=0;for(let i=0;i<o.length;i++)s+=o[i]*o[i];const r=Math.sqrt(s/o.length)||1,g=target/r;for(let i=0;i<o.length;i++)o[i]*=g;return o}
 function normPeak(o,target){let p=0;for(let i=0;i<o.length;i++){const v=Math.abs(o[i]);if(v>p)p=v}const g=target/(p||1);for(let i=0;i<o.length;i++)o[i]*=g;return o}
+const capPeak=(o,c)=>{let p=0;for(let i=0;i<o.length;i++){const v=Math.abs(o[i]);if(v>p)p=v}if(p>c){const g=c/p;for(let i=0;i<o.length;i++)o[i]*=g}return o};
 function genSound(id){const TP=2*Math.PI;let o;
 if(id==='trang')o=normRms(seam((a,m)=>{for(let i=0;i<m;i++)a[i]=rnd()}),.2);
 else if(id==='hong'){const p=pinkF();o=normRms(seam((a,m)=>{for(let i=0;i<m;i++)a[i]=p()}),.21)}
@@ -1013,20 +1014,20 @@ else if(id==='quat'){const p=pinkF(),b=brownF();o=seam((a,m)=>{for(let i=0;i<m;i
 else if(id==='suyt'){let lp=0,y=0;o=seam((a,m)=>{for(let i=0;i<m;i++){const x=rnd();lp+=.25*(x-lp);y+=.6*((x-lp)-y);a[i]=y}});normRms(o,.24);
 /* chu kỳ 1,5 giây: “shhh” 1 giây rồi lặng dần (40 chu kỳ trong 60 giây, nối vòng không bị giật) */
 for(let i=0;i<NS;i++){const p=(i/SR)%1.5;let e;if(p<.12)e=p/.12;else if(p<.9)e=1;else if(p<1.3)e=1-(p-.9)/.4;else e=0;o[i]*=.18+.82*e}}
-else if(id==='mua'){/* mưa: nền ồn hồng lọc êm + hạt mưa rơi ngẫu nhiên, cường độ lên xuống nhẹ */const p=pinkF();let y=0;o=seam((a,m)=>{for(let i=0;i<m;i++){y+=.35*(p()-y);a[i]=y}const nd=Math.floor(m/SR*45),L=Math.floor(SR*.012);for(let k=0;k<nd;k++){const t0=Math.floor(Math.random()*(m-L)),r=Math.random(),amp=.04+.3*r*r;let prev=0;for(let j=0;j<L;j++){const w=rnd();a[t0+j]+=amp*(w-prev)*Math.exp(-j/(SR*.0025));prev=w}}});normRms(o,.17);for(let i=0;i<NS;i++)o[i]*=1+.15*Math.sin(TP*i/SR/20)}
+else if(id==='mua'){/* mưa: nền ồn hồng lọc êm + hạt mưa rơi ngẫu nhiên, cường độ lên xuống nhẹ */const p=pinkF();let y=0;o=seam((a,m)=>{for(let i=0;i<m;i++){y+=.35*(p()-y);a[i]=y}const nd=Math.floor(m/SR*70),L=Math.floor(SR*.03);for(let k=0;k<nd;k++){const t0=Math.floor(Math.random()*(m-L)),r=Math.random(),amp=.025+.1*r*r;let lp=0;for(let j=0;j<L;j++){lp+=.45*(rnd()-lp);const at=Math.min(1,j/(SR*.0015));a[t0+j]+=amp*at*lp*Math.exp(-j/(SR*.006))}}});normRms(o,.17);for(let i=0;i<NS;i++)o[i]*=1+.15*Math.sin(TP*i/SR/20)}
 else if(id==='nhachop'){/* nhạc hộp: giai điệu Lullaby (Brahms, đã hết bản quyền), phát 2 lần trong vòng lặp 60 giây */
 const MEL=[[76,1],[76,1],[79,3],[76,1],[76,2],[79,4],[76,1],[79,1],[84,2],[83,3],[81,1],[81,2],[79,2],[74,1],[76,1],[77,2],[74,2],[74,1],[76,1],[77,4],[74,1],[77,1],[83,1],[81,1],[79,2],[83,2],[84,4],[72,1],[72,1],[84,4],[81,1],[77,1],[79,4],[76,1],[72,1],[77,2],[79,2],[81,2],[79,4],[72,1],[72,1],[84,4],[81,1],[77,1],[79,4],[76,1],[72,1],[77,2],[76,2],[74,2],[72,6]];
-o=new Float32Array(NS);const E8=.255,H=NS/2;let t=1;MEL.forEach(nt=>{const f=440*Math.pow(2,(nt[0]-69)/12),st=Math.floor(t*SR),PT=[[1,1,.9,2.2],[2,.35,.35,1.2],[3,.12,.2,.7],[5.4,.06,.12,.4]];PT.forEach(q=>{const L=Math.floor(q[3]*SR),w=TP*f*q[0]/SR,dk=Math.exp(-1/(q[2]*SR));let env=q[1];for(let j=0;j<L&&st+j<H;j++){o[st+j]+=Math.min(1,j/(.004*SR))*env*Math.sin(w*j);env*=dk}});t+=nt[1]*E8});for(let i=0;i<H;i++)o[H+i]=o[i];
+o=new Float32Array(NS);const E8=.255,H=NS/2;let t=1;MEL.forEach(nt=>{const f=440*Math.pow(2,(nt[0]-69)/12),st=Math.floor(t*SR),PT=[[1,1,.9,2.2],[2,.35,.35,1.2],[3,.12,.2,.7],[5.4,.06,.12,.4]];PT.forEach(q=>{const L=Math.floor(q[3]*SR),w=TP*f*q[0]/SR,dk=Math.exp(-1/(q[2]*SR));let env=q[1];const R=Math.floor(.08*SR);for(let j=0;j<L&&st+j<H;j++){o[st+j]+=Math.min(1,j/(.004*SR),(L-j)/R)*env*Math.sin(w*j);env*=dk}});t+=nt[1]*E8});for(let i=0;i<H;i++)o[H+i]=o[i];
 const D=Math.floor(.3*SR),c=Float32Array.from(o);for(let i=0;i<NS;i++)o[i]+=.25*c[(i-D+NS)%NS];normPeak(o,.75)}
 else{/* nhịp tim 75 lần/phút + tiếng ù trong bụng */const b=brownF();let y=0;o=seam((a,m)=>{for(let i=0;i<m;i++){y+=.08*(b()-y);a[i]=y}});normRms(o,.08);
 const beat=(tau,amp)=>{if(tau<0||tau>.25)return 0;const env=(1-Math.exp(-tau*300))*Math.exp(-tau*26);return amp*env*(Math.sin(TP*62*tau)+.55*Math.sin(TP*124*tau)+.3*Math.sin(TP*186*tau))};
 for(let i=0;i<NS;i++){const p=(i/SR)%.8;o[i]+=.55*(beat(p,1)+beat(p-.3,.65))}normPeak(o,.9)}
-return o}
+return capPeak(o,.72)}
 const getBase=id=>sBase[id]||(sBase[id]=genSound(id));
 /* trộn 2 lớp thành 1 file để vẫn chạy nền trên iPhone */
 let sMix=S.get('sMix',''),sMixLv=+S.get('sMixLv',.4);const sMixC={};
 const mixOn=()=>!!sMix&&sMix!==sCur&&full();
-function srcArr(){if(!mixOn())return getBase(sCur);const k=sCur+'|'+sMix+'|'+sMixLv;if(sMixC[k])return sMixC[k];const a=getBase(sCur),b=getBase(sMix),o=new Float32Array(NS);let p=0;for(let i=0;i<NS;i++){o[i]=a[i]+sMixLv*b[i];const v=Math.abs(o[i]);if(v>p)p=v}if(p>.95){const g=.95/p;for(let i=0;i<NS;i++)o[i]*=g}Object.keys(sMixC).forEach(x=>delete sMixC[x]);return sMixC[k]=o}
+function srcArr(){if(!mixOn())return getBase(sCur);const k=sCur+'|'+sMix+'|'+sMixLv;if(sMixC[k])return sMixC[k];const a=getBase(sCur),b=getBase(sMix),o=new Float32Array(NS);let p=0;for(let i=0;i<NS;i++){o[i]=a[i]+sMixLv*b[i];const v=Math.abs(o[i]);if(v>p)p=v}if(p>.75){const g=.75/p;for(let i=0;i<NS;i++)o[i]*=g}Object.keys(sMixC).forEach(x=>delete sMixC[x]);return sMixC[k]=o}
 const sName=()=>sInfo(sCur)[1]+(mixOn()?' + '+sInfo(sMix)[1].toLowerCase():'');
 function wav(arr,vol,fade){const n=arr.length,buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
 ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,SR,true);dv.setUint32(28,SR*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*2,true);
@@ -1044,32 +1045,35 @@ bar.hidden=!vis;document.body.classList.toggle('splay',vis);if(!vis)return;
 $('#sBarName').textContent=o.name();$('#sBarT').textContent=(pl?'Đang phát':'Đã tạm dừng')+(o.sub?' · '+o.sub():'');
 const b=$('#mbPP');b.innerHTML=pl?PP_PAUSE:PP_PLAY;b.setAttribute('aria-label',pl?'Tạm dừng':'Nghe tiếp');bar.classList.toggle('paused',!pl)}
 let sCur=S.get('sCur','trang'),sTim=S.get('sTim',30),sVol=+S.get('sVol',.6);
-let sA=null,sUrl='',sFadeUrl='',sOn=0,sPz=0,sEnd=0,sLeft=0,sFading=0,sT=0,sDeb=0;
+let sA=null,sUrl='',sFadeUrl='',sOn=0,sPz=0,sEnd=0,sLeft=0,sFading=0,sFadeOff=0,sT=0,sDeb=0;
 const sOk=id=>full()||!!sInfo(id)[3];
 const tOk=m=>full()||(m>0&&m<=30);
 function sLockMsg(){toast('Âm này có trong bản đầy đủ. Bản miễn phí có ồn trắng, ồn hồng, ồn nâu và hẹn giờ đến 30 phút.')}
 function sEl(){if(!sA){sA=new Audio();sA.preload='auto';sA.setAttribute('playsinline','');sA.setAttribute('webkit-playsinline','');
-sA.addEventListener('ended',sEnded);
+sA.addEventListener('ended',sEnded);sA.addEventListener('timeupdate',sTick);
 sA.addEventListener('pause',()=>{if(sOn&&!sPz&&!sA.ended&&!sA._sw){sPz=1;sLeft=sEnd?Math.max(1000,sEnd-Date.now()):0;sUI()}});
 sA.addEventListener('play',()=>{if(sOn&&sPz){sPz=0;if(sLeft)sEnd=Date.now()+sLeft;sUI()}})}return sA}
 function sBuild(){const b=srcArr();if(sUrl){const u=sUrl;setTimeout(()=>URL.revokeObjectURL(u),5000)}if(sFadeUrl){const u=sFadeUrl;setTimeout(()=>URL.revokeObjectURL(u),5000)}sUrl=wav(b,isIOS?sVol:1,false);sFadeUrl=''}
 /* iPhone không cho chỉnh âm lượng bằng code nên phải tạo lại file; máy khác chỉnh trực tiếp cho mượt */
 const sApplyVol=()=>{if(sA&&!isIOS){try{sA.volume=Math.max(0,Math.min(1,sVol))}catch(e){}}};
-const fadeWav=()=>wav(srcArr(),isIOS?sVol:1,true);
-function sSrc(url,keepPos){const a=sEl(),pos=keepPos?(a.currentTime||0)%60:0;a._sw=1;a.src=url;try{a.currentTime=pos}catch(e){}sApplyVol();const p=a.play();if(p&&p.then)p.then(()=>{a._sw=0}).catch(()=>{a._sw=0;sOn=0;sUI();toast('Mẹ bấm nút Phát lần nữa nhé.')});else a._sw=0}
+/* bản nhỏ dần: bắt đầu đúng chỗ đang phát để không bị giật, dài 60 giây rồi tắt */
+const fadeWav=off=>{const b=srcArr(),k=Math.floor(off*SR)%NS,r=new Float32Array(NS);for(let i=0;i<NS;i++)r[i]=b[(k+i)%NS];return wav(r,isIOS?sVol:1,true)};
+const sPos=()=>{const a=sA;if(!a)return 0;const t=a.currentTime||0;return sFading?(sFadeOff+t)%60:t%60};
+function sSrc(url,keepPos,at){const a=sEl(),pos=at!=null?at:keepPos?sPos():0;a._sw=1;a.src=url;try{a.currentTime=pos}catch(e){}sApplyVol();const p=a.play();if(p&&p.then)p.then(()=>{a._sw=0}).catch(()=>{a._sw=0;sOn=0;sUI();toast('Mẹ bấm nút Phát lần nữa nhé.')});else a._sw=0}
 const SNDO={id:'snd',name:()=>'🌙 '+sName(),playing:()=>!!(sOn&&!sPz),paused:()=>!!(sOn&&sPz),pause:()=>sPause(),resume:()=>sResume(),stop:()=>sStop(),hideBar:()=>location.hash==='#do-ngu'&&!$('#sheet').classList.contains('on')||!$('#darkScr').hidden,open:()=>{if($('#sheet').classList.contains('on'))closeSheet();location.hash='do-ngu'},sub:()=>sFading?'đang nhỏ dần':sEnd?'tắt sau '+Math.max(1,Math.ceil(((sPz?sLeft:sEnd-Date.now()))/MIN))+' phút':'cả đêm'};
 function sPlay(id){mmClaim(SNDO);if(id)sCur=id;if(!sOk(sCur)){sLockMsg();sCur='trang'}if(!tOk(sTim))sTim=30;S.set('sCur',sCur);S.set('sTim',sTim);
-sBuild();sOn=1;sPz=0;sFading=0;sEnd=sTim?Date.now()+sTim*MIN:0;const a=sEl();a.loop=!sTim;sSrc(sUrl,false);
+sBuild();sOn=1;sPz=0;sFading=0;sEnd=sTim?Date.now()+sTim*MIN:0;const a=sEl();a.loop=true;sSrc(sUrl,false);
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:sInfo(sCur)[1],artist:'Trợ Thủ Mẹ Bỉm',album:'Dỗ ngủ'});navigator.mediaSession.setActionHandler('play',()=>sResume());navigator.mediaSession.setActionHandler('pause',()=>sPause());try{navigator.mediaSession.setActionHandler('stop',()=>sStop())}catch(e){}}catch(e){}}
 clearInterval(sT);sT=setInterval(sCheck,1000);sUI()}
-function sEnded(){if(!sOn)return;if(sFading){sStop();return}
-if(sEnd){const left=sEnd-Date.now();if(left<=0){sStop();return}if(left<=90000){sFading=1;if(!sFadeUrl)sFadeUrl=fadeWav();sSrc(sFadeUrl,false);sUI();return}}
-try{sA.currentTime=0}catch(e){}const p=sA.play();if(p&&p.catch)p.catch(()=>{})}
-function sCheck(){if(sOn&&!sPz&&sEnd&&Date.now()-sEnd>150000)sStop();sUI()}
+/* vòng lặp dùng loop có sẵn của trình duyệt (liền mạch, không bị ngắt mỗi phút). Hẹn giờ kiểm tra qua timeupdate (vẫn chạy khi khóa màn hình) và đồng hồ 1 giây */
+function sEnded(){if(!sOn)return;if(sFading){sStop();return}try{sA.currentTime=0}catch(e){}const p=sA.play();if(p&&p.catch)p.catch(()=>{})}
+function sTick(){if(!sOn||sPz||!sEnd||sFading||!sA||sA._sw)return;const left=sEnd-Date.now();if(left<=0){sStop();return}
+if(left<=60000){const off=sPos();sFading=1;sFadeOff=off;if(sFadeUrl){const u=sFadeUrl;setTimeout(()=>URL.revokeObjectURL(u),5000)}sFadeUrl=fadeWav(off);sA.loop=false;sSrc(sFadeUrl,false,0);sUI()}}
+function sCheck(){sTick();if(sOn&&!sPz&&sEnd&&Date.now()-sEnd>5000)sStop();sUI()}
 function sPause(){if(!sOn||sPz)return;sPz=1;sLeft=sEnd?Math.max(1000,sEnd-Date.now()):0;try{sA.pause()}catch(e){}sUI()}
 function sResume(){if(!sOn){sPlay();return}if(!sPz)return;mmClaim(SNDO);sPz=0;if(sLeft)sEnd=Date.now()+sLeft;const p=sA.play();if(p&&p.catch)p.catch(()=>{});sUI()}
 function sStop(){sOn=0;sPz=0;sEnd=0;sFading=0;clearInterval(sT);if(sA){try{sA.pause();sA.removeAttribute('src');sA.load()}catch(e){}}mmDone('snd');sUI()}
-function sSetTimer(m){if(!tOk(m)){sLockMsg();return}sTim=m;S.set('sTim',m);if(sOn){sEnd=m?Date.now()+m*MIN:0;if(sPz)sLeft=m?m*MIN:0;sEl().loop=!m;if(sFading){sFading=0;sSrc(sUrl,false)}}sUI()}
+function sSetTimer(m){if(!tOk(m)){sLockMsg();return}sTim=m;S.set('sTim',m);if(sOn){sEnd=m?Date.now()+m*MIN:0;if(sPz)sLeft=m?m*MIN:0;if(sFading){const at=sPos();sFading=0;sEl().loop=true;sSrc(sUrl,false,at)}}sUI()}
 function sUI(){const sta=!sOn?'':sPz?'Đã tạm dừng':sFading?'Đang nhỏ dần rồi tắt':sEnd?'Đang phát · tắt sau '+Math.max(1,Math.ceil((sEnd-Date.now())/MIN))+' phút':'Đang phát cả đêm';
 const go=$('#pGo');if(go){const pl=sOn&&!sPz;go.classList.toggle('on',pl);go.setAttribute('aria-label',pl?'Tạm dừng':'Phát');go.innerHTML=pl?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 $('#pName').textContent=sName();$('#pStat').textContent=sta||sInfo(sCur)[4]+'. Vẫn chạy khi tắt màn hình.';
@@ -1081,15 +1085,15 @@ $('#sTim').innerHTML=TIMS.map(t=>'<button type="button" data-m="'+t[0]+'">'+t[1]
 $('#sVol').value=sVol;renderMix();renderSos();renderRadio();renderMomCorner();sUI()}
 function renderMix(){const c=$('#sMixC');if(!c)return;if(!full()){c.innerHTML='<p class="note" style="margin:0">🔒 Trộn 2 âm (ví dụ ồn nâu + nhịp tim mẹ, mưa + nhạc hộp) có trong bản đầy đủ.</p>';$('#sMixV').hidden=true;return}
 c.innerHTML='<div class="chips"><button type="button" data-x="" class="'+(!sMix||sMix===sCur?'on':'')+'">Không trộn</button>'+SND.filter(x=>x[0]!==sCur).map(x=>'<button type="button" data-x="'+x[0]+'" class="'+(sMix===x[0]?'on':'')+'">'+x[2]+' '+x[1]+'</button>').join('')+'</div>';$('#sMixV').hidden=!mixOn();$('#sMixLv').value=sMixLv}
-function sRebuild(){if(!sOn)return;sBuild();if(sFading){sFadeUrl=fadeWav();sSrc(sFadeUrl,true)}else sSrc(sUrl,true);if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:sName(),artist:'Trợ Thủ Mẹ Bỉm'})}catch(e){}}}
+function sRebuild(){if(!sOn)return;const at=sPos();sBuild();sFading=0;sEl().loop=true;sSrc(sUrl,false,at);if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:sName(),artist:'Trợ Thủ Mẹ Bỉm'})}catch(e){}}}
 $('#sGrid').addEventListener('click',()=>setTimeout(renderMix,0));
 $('#sMixC').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;sMix=b.dataset.x;S.set('sMix',sMix);renderMix();sRebuild();sUI()});
 $('#sMixLv').addEventListener('change',()=>{sMixLv=+$('#sMixLv').value;S.set('sMixLv',sMixLv);sRebuild()});
 $('#pGo').addEventListener('click',()=>{if(sOn&&!sPz){sPause();return}if(sOn&&sPz){sResume();return}sPlay()});
-$('#sGrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;if(!sOk(id)){sLockMsg();return}if(sOn&&id===sCur&&!sPz)return;if(sOn){sCur=id;S.set('sCur',id);sBuild();sFading=0;sPz=0;if(sTim)sEnd=Math.max(sEnd,Date.now()+MIN);sSrc(sUrl,true);if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:sInfo(id)[1],artist:'Trợ Thủ Mẹ Bỉm'})}catch(x){}}sUI()}else sPlay(id)});
+$('#sGrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;if(!sOk(id)){sLockMsg();return}if(sOn&&id===sCur&&!sPz)return;if(sOn){const at=sPos();sCur=id;S.set('sCur',id);sBuild();sFading=0;sPz=0;sEl().loop=true;if(sTim)sEnd=Math.max(sEnd,Date.now()+2*MIN);sSrc(sUrl,false,at);if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:sInfo(id)[1],artist:'Trợ Thủ Mẹ Bỉm'})}catch(x){}}sUI()}else sPlay(id)});
 $('#sTim').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)sSetTimer(+b.dataset.m)});
 $('#sVol').addEventListener('input',()=>{sVol=+$('#sVol').value;S.set('sVol',sVol);if(!isIOS)sApplyVol()});
-$('#sVol').addEventListener('change',()=>{sVol=+$('#sVol').value;S.set('sVol',sVol);if(!isIOS){sApplyVol();return}clearTimeout(sDeb);if(sOn)sDeb=setTimeout(()=>{sBuild();if(!sFading)sSrc(sUrl,true);else{sFadeUrl=fadeWav();sSrc(sFadeUrl,true)}},150)});
+$('#sVol').addEventListener('change',()=>{sVol=+$('#sVol').value;S.set('sVol',sVol);if(!isIOS){sApplyVol();return}clearTimeout(sDeb);if(sOn)sDeb=setTimeout(()=>{const at=sPos();sBuild();sFading=0;sEl().loop=true;sSrc(sUrl,false,at)},150)});
 $('#mbPP').addEventListener('click',()=>{const o=MED.o;if(!o)return;if(o.playing())o.pause();else o.resume();setTimeout(mmUI,80)});
 $('#sBarOpen').addEventListener('click',()=>{const o=MED.o;if(o)o.open()});
 $('#sBarStop').addEventListener('click',()=>{const o=MED.o;MED.o=null;if(o){try{o.stop()}catch(e){}}mmUI()});
